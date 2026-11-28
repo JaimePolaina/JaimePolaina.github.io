@@ -35,7 +35,7 @@
       </article>`;
   }
 
-  function homeView() {
+  function projectsView() {
     return `
       <section class="home-hero" aria-labelledby="home-title">
         <p class="ui-label">ARQUITECTO · SEVILLA</p>
@@ -177,7 +177,7 @@
       </section>
       <nav class="isasi-end" aria-label="Continuar explorando">
         <button class="isasi-jump" type="button" data-isasi-jump="isasi-title">Volver arriba</button>
-        <a href="#/">Índice de proyectos</a>
+        <a href="#/projects">Índice de proyectos</a>
         <a href="#/projects/${next.slug}">Siguiente proyecto · ${next.title}</a>
       </nav>
       <dialog class="isasi-lightbox" aria-labelledby="isasi-lightbox-caption">
@@ -219,7 +219,7 @@
 
   function contactView() {
     return `
-      <header class="contact-heading"><p class="ui-label">CONTACTO</p><h1>Hablemos.</h1></header>
+      <header class="contact-heading"><p class="ui-label">CONTACTO</p><h1 id="contact-title">Hablemos.</h1></header>
       <section class="contact-layout">
         <figure class="contact-portrait"><img src="${content.images.contact}" alt="Retrato de Jaime Polaina"></figure>
         <div class="contact-panel">
@@ -233,20 +233,23 @@
       </section>`;
   }
 
-  function cvView() {
+  function cvView(embedded = false) {
+    const titleHeading = embedded ? 'h2' : 'h1';
+    const sectionHeading = embedded ? 'h3' : 'h2';
+    const entryHeading = embedded ? 'h4' : 'h3';
     const experience = content.cv.experience.map((entry) => `
       <article class="cv-entry"><span class="cv-entry-index" aria-hidden="true"></span><div class="cv-entry-body">
-        <header class="cv-entry-header"><h3>${entry.company}<span>${entry.role}</span></h3><p>${entry.period}<br>${entry.location}</p></header>
+        <header class="cv-entry-header"><${entryHeading}>${entry.company}<span>${entry.role}</span></${entryHeading}><p>${entry.period}<br>${entry.location}</p></header>
         <div class="cv-entry-copy">${entry.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
       </div></article>`).join('');
     const education = content.cv.education.map((entry) => `
-      <article class="cv-education-entry"><div><h3>${entry.title}</h3><p class="cv-education-meta">${entry.institution} · ${entry.period}</p></div>${entry.description ? `<p>${entry.description}</p>` : ''}</article>`).join('');
-    const software = content.cv.software.map((entry) => `<div class="cv-software-group"><h3>${entry.level}</h3><p>${entry.tools}</p></div>`).join('');
+      <article class="cv-education-entry"><div><${entryHeading}>${entry.title}</${entryHeading}><p class="cv-education-meta">${entry.institution} · ${entry.period}</p></div>${entry.description ? `<p>${entry.description}</p>` : ''}</article>`).join('');
+    const software = content.cv.software.map((entry) => `<div class="cv-software-group"><${entryHeading}>${entry.level}</${entryHeading}><p>${entry.tools}</p></div>`).join('');
     return `
-      <header class="page-heading page-heading--text"><div><p class="ui-label">CURRICULUM VITAE</p><h1>Formación<br>y experiencia</h1></div><p class="page-note">JAIME POLAINA<br>ARQUITECTO</p></header>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><h2>Formación académica</h2></header><div>${education}</div></section>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><h2>Software</h2></header><div class="cv-software-grid">${software}</div></section>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><h2>Experiencia profesional</h2></header><div>${experience}</div></section>`;
+      <header class="page-heading page-heading--text"><div><p class="ui-label">CURRICULUM VITAE</p><${titleHeading} id="cv-title">Formación<br>y experiencia</${titleHeading}></div><p class="page-note">JAIME POLAINA<br>ARQUITECTO</p></header>
+      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Formación académica</${sectionHeading}></header><div>${education}</div></section>
+      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Software</${sectionHeading}></header><div class="cv-software-grid">${software}</div></section>
+      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Experiencia profesional</${sectionHeading}></header><div>${experience}</div></section>`;
   }
 
   function notFoundView() {
@@ -256,9 +259,9 @@
   function updateNavigation(path) {
     navLinks.forEach((link) => {
       const destination = link.getAttribute('href').slice(1);
-      const active = path === destination;
+      const active = path === destination || path.startsWith(destination + '/');
       link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'page');
+      if (path === destination) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
   }
@@ -284,8 +287,12 @@
     let html;
     let pageClass;
     let project;
-    if (path === '/' || path === '/projects') {
-      html = homeView();
+    if (path === '/') {
+      html = `<section aria-labelledby="contact-title">${contactView()}</section>
+        <section class="landing-cv" aria-labelledby="cv-title">${cvView(true)}</section>`;
+      pageClass = 'text-page contact-page';
+    } else if (path === '/projects') {
+      html = projectsView();
       pageClass = 'home-page';
     } else if (path.startsWith('/projects/')) {
       project = content.projects.find((item) => item.slug === path.split('/')[2]);
