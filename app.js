@@ -1,5 +1,6 @@
 (() => {
   const content = window.PORTFOLIO_CONTENT;
+  const editorial = window.PORTFOLIO_EDITORIAL;
   const app = document.querySelector('#app');
   const navLinks = [...document.querySelectorAll('.site-header nav a')];
 
@@ -47,157 +48,173 @@
       <footer class="site-footer"><span>JAIME POLAINA · ARQUITECTO</span><a href="#/contact">CONTACTO ↗</a></footer>`;
   }
 
-  function figure(key, label, className = '') {
-    const caption = label ? `<figcaption>${label}</figcaption>` : '';
-    return `<figure class="story-figure ${className}"><img src="${imageUrl(key)}" alt="${label || key}" loading="lazy">${caption}</figure>`;
+  const isasiImageSizes = {
+    bilbaoDiagram: [1536, 1024],
+    bilbaoPark: [1679, 937],
+    'pe-emplazamiento': [1764, 1161],
+    'pe-planta-baja': [3500, 1125],
+    'pe-planta-tipo': [3192, 1028],
+    'pe-atico-01': [3500, 1095],
+    'pe-viviendas': [1802, 2377],
+    'pe-seccion-patios': [3500, 1117],
+    'pe-seccion-escalera': [2715, 2450],
+    axonometria: [2500, 1226],
+    'axonometria-posterior': [2500, 1143],
+    'axonometria-seccionada': [2500, 1305],
+    'axonometria-explosionada': [2159, 1900],
+    'planta-tridimensional': [2500, 1346],
+    'tabla-forjados': [1920, 1040],
+    'cerramiento-ladrillo': [1920, 1040],
+  };
+
+  function editorialFigure(source, caption, description, className = '') {
+    const src = imageUrl(source) ?? `./assets/isasi/${source}.webp`;
+    const [width, height] = isasiImageSizes[source] ?? editorial.sizes[source];
+    return `<figure class="isasi-figure ${className}">
+      <a href="${src}" target="_blank" rel="noopener" aria-label="Ampliar ${caption}" data-isasi-image>
+        <img src="${src}" alt="${description}" width="${width}" height="${height}" loading="lazy" decoding="async">
+      </a>
+      <figcaption>${caption}</figcaption>
+    </figure>`;
   }
 
-  function textBlock(number, title, text) {
-    return `<div class="story-copy"><span class="story-number" aria-hidden="true"></span><h2>${title}</h2><p>${text}</p></div>`;
-  }
-
-  function bilbaoStory() {
+  function editorialOpening(project, description = project.coverLabel) {
     return `
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('01.01', 'Preexistencia<br>y contexto', 'La intervención parte de la conservación de la fachada y del volumen de la antigua fábrica. El interior se reorganiza para introducir el nuevo programa residencial y la ampliación se sitúa sobre la cornisa existente mediante dos plantas retranqueadas.')}
-        ${figure('bilbaoDiagram', '', 'story-figure--drawing')}
-        ${figure('bilbaoPark', 'VISTA DESDE EL PARQUE', 'story-figure--park-below')}
-        <div class="story-copy story-copy--park-text"><p>Desde el parque, la fachada conservada continúa definiendo la presencia urbana del edificio. Las plantas añadidas se retranquean para reducir su impacto y mantener la lectura del volumen industrial original.</p></div>
-      </section>
-      <section class="story-plan reveal">
-        <header><span class="story-number" aria-hidden="true"></span><h2>Organización residencial</h2><p>Cinco portales · 144 viviendas · patios interiores</p></header>
-        ${figure('bilbaoPlan01', 'PLANTA BAJA A TERCERA', 'story-figure--drawing')}
-        ${figure('bilbaoAttic01', 'ÁTICO 1', 'story-figure--drawing story-figure--plan-following')}
-      </section>
-      <section class="story-duo reveal">
-        ${figure('bilbaoSection', 'SECCIÓN LONGITUDINAL', 'story-figure--drawing')}
-        ${figure('bilbaoCrossSection', 'SECCIÓN TRANSVERSAL', 'story-figure--drawing')}
-      </section>
-      <section class="story-split story-split--image-left reveal">
-        ${figure('bilbaoDetail', 'DETALLE DE FACHADA', 'story-figure--drawing story-figure--portrait')}
-        ${textBlock('01.03', 'De la escala urbana<br>al detalle', 'El desarrollo coordina fachada, ampliación y encuentros constructivos dentro de un único modelo BIM, trasladando las decisiones arquitectónicas a la documentación de ejecución.')}
-      </section>
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('01.04', 'Desarrollo técnico<br>y BIM', 'Participación en el modelado Revit, plantas, tipologías, secciones, fachadas, detalles, normativa y documentación de Proyecto Básico y Proyecto de Ejecución.')}
-        ${figure('bilbaoPbPe', 'DOCUMENTACIÓN PB + PE', 'story-figure--drawing')}
-      </section>`;
-  }
-
-  function marbellaStory() {
-    return `
-      <section class="story-split story-split--image-left reveal">
-        ${figure('marbellaBuilding', 'EDIFICIO TIPO')}
-        ${textBlock('02.02', 'Doce edificios,<br>un solo sistema', 'El proyecto reúne alojamiento, asistencia y zonas comunes en edificios organizados mediante una lógica compartida. El paisaje y los espacios exteriores conectan las distintas piezas y dan continuidad al conjunto.')}
-      </section>
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('02.03', 'Modelo central<br>y vínculos', 'El proyecto se organiza mediante un modelo central al que se incorporan como vínculos los modelos independientes de cada edificio. Esta estructura permite desarrollar los distintos modelos de forma simultánea, controlar sus actualizaciones y coordinar su posición dentro de la implantación general durante las fases de Proyecto Básico y Proyecto de Ejecución.')}
-        ${figure('marbellaBim', 'MODELO BIM', 'story-figure--drawing')}
-      </section>
-      <section class="story-common-scheme reveal">
-        ${figure('marbellaCommon123', 'BLOQUE 01 S02 Y 02-03 S01', 'story-figure--drawing story-common-scheme__plan')}
-        <figure class="story-figure story-figure--drawing story-common-scheme__diagram">
-          <img src="${imageUrl('marbellaBlocksDiagram')}" alt="Esquema de localización de los bloques 1, 2 y 3" loading="lazy">
-        </figure>
-      </section>
-      <section class="story-representative reveal">
-        ${figure('marbellaGround123', 'BLOQUE 01 -PB Y 02-03 P1', 'story-figure--drawing')}
-        <aside class="story-representative__note">
-          <p class="ui-label">EDIFICIOS 1, 2 Y 3</p>
-          <h2>Un sistema tipológico común</h2>
-          <p>Los edificios 1, 2 y 3 condensan la lógica residencial del conjunto. Las tipologías desarrolladas en estas plantas, junto con sus criterios de acceso y distribución, se mantienen en el resto de las edificaciones, adaptándose a la geometría y posición de cada pieza dentro de la implantación general.</p>
-        </aside>
-      </section>
-      <section class="story-typologies reveal">
-        ${figure('marbellaTypologies', 'PLANTA RESIDENCIAL TIPO', 'story-figure--drawing story-typologies__plan')}
-        <div class="story-typologies__zooms" aria-label="Tipologías ampliadas">
-          ${figure('marbellaTypology1d', 'TIPOLOGÍA · 1 DORMITORIO', 'story-figure--drawing story-typologies__zoom')}
-          ${figure('marbellaTypology2d', 'TIPOLOGÍA · 2 DORMITORIOS', 'story-figure--drawing story-typologies__zoom')}
+      <section class="isasi-opening" aria-labelledby="isasi-title">
+        <div class="isasi-opening__media">
+          <img class="isasi-opening__image" src="${imageUrl(project.cover)}" alt="${description}" fetchpriority="high">
+          <div class="isasi-opening__jump"><button class="isasi-jump" type="button" data-isasi-jump="isasi-ficha">Descubrir el proyecto <span aria-hidden="true">↓</span></button></div>
+        </div>
+        <div class="isasi-opening__caption">
+          <p class="isasi-label">${project.location}</p>
+          <h1 id="isasi-title" tabindex="-1">${project.title}</h1>
         </div>
       </section>`;
   }
 
-  function cedacerosStory() {
+  function editorialFacts(project, headline) {
     return `
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('03.01', 'Zonas comunes<br>como interior urbano', 'La planta baja reúne acceso, estancia y servicios en una secuencia continua. Materialidad, iluminación y mobiliario fijo se desarrollan como una única estrategia de proyecto.')}
-        ${figure('cedacerosCommonAreas', 'ZONAS COMUNES · PLANTA BAJA')}
-      </section>
-      <section class="story-plan reveal">
-        <header><span class="story-number" aria-hidden="true"></span><h2>Organización de planta baja</h2><p>Acceso · recepción · zonas comunes · 22 viviendas</p></header>
-        ${figure('cedacerosGroundPlan', 'PLANTA BAJA', 'story-figure--drawing')}
-      </section>
-      <section class="story-split story-split--image-left reveal">
-        ${figure('cedacerosDetail', 'DETALLE · BARRA Y COPERO', 'story-figure--drawing story-figure--portrait')}
-        ${textBlock('03.03', 'Mobiliario<br>a medida', 'La barra y el copero se definen desde la composición general hasta sus encuentros, materiales y documentación para fabricación, en contacto directo con industriales y taller.')}
-      </section>
-      <section class="story-duo reveal">
-        ${figure('cedacerosLiving2dA', 'VIVIENDA TIPO 2dA · SALÓN')}
-        ${figure('cedacerosPlan2dA', 'VIVIENDA TIPO 2dA · PLANTA', 'story-figure--drawing')}
-      </section>
-      <section class="story-duo reveal">
-        ${figure('cedacerosLiving2dB', 'VIVIENDA TIPO 2dB · SALÓN')}
-        ${figure('cedacerosPlan2dB', 'VIVIENDA TIPO 2dB · PLANTA', 'story-figure--drawing')}
+      <section id="isasi-ficha" class="isasi-ficha" aria-labelledby="isasi-transformacion" tabindex="-1">
+        <h2 id="isasi-transformacion">${headline}</h2>
+        <dl class="isasi-facts">
+          ${project.facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+        </dl>
       </section>`;
   }
 
-  function castellanaStory() {
+  function isasiView(project, next) {
     return `
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('04.01', 'Castellana A', 'Una organización fluida enlaza las estancias mediante geometrías curvas, celosías, revestimientos de madera y elementos integrados.')}
-        ${figure('castellanaLivingCompleteA', 'CASTELLANA A · SALÓN')}
+      ${editorialOpening(project, 'Render de la antigua fábrica rehabilitada y de las plantas añadidas en Calle Andrés Isasi')}
+      ${editorialFacts(project, 'De fábrica a vivienda')}
+      <section class="isasi-spread isasi-spread--drawings" aria-labelledby="isasi-diagramas">
+        <header class="isasi-sticky">
+          <h2 id="isasi-diagramas">Lo que queda de la fábrica</h2>
+          <p>De la antigua fábrica se conserva únicamente la fachada. Tras ella se vacía el interior para construir 144 viviendas. Sobre la cornisa se añaden dos plantas retranqueadas y, bajo la cota de la calle, se disponen tres plantas de sótano.</p>
+        </header>
+        <div class="isasi-stack">
+          ${editorialFigure('bilbaoDiagram', 'Diagramas de la transformación', 'Secuencia de conservación y vaciado, con planta y sección esquemáticas de la ampliación', 'isasi-diagram')}
+        </div>
       </section>
-      <section class="story-duo story-duo--plans reveal">
-        ${figure('castellanaPreviousA', 'CASTELLANA A · ESTADO PREVIO', 'story-figure--drawing')}
-        ${figure('castellanaReformedA', 'CASTELLANA A · ESTADO REFORMADO', 'story-figure--drawing')}
+      <div class="isasi-visuals">
+        ${editorialFigure('bilbaoPark', 'Vista desde el parque · Render de proyecto', 'Render de la antigua fábrica desde el parque, con las nuevas plantas retranqueadas', 'isasi-panorama')}
+      </div>
+      <section class="isasi-spread isasi-spread--drawings" aria-labelledby="isasi-plantas">
+        <header class="isasi-sticky">
+          <h2 id="isasi-plantas">Cinco portales alrededor de los patios</h2>
+          <p>Desde la calle se accede a cinco portales, cuyos núcleos de escalera se organizan en torno a los patios interiores. La planta baja sitúa estos accesos. En las plantas superiores, los rellanos distribuyen las viviendas entre los patios y la fachada.</p>
+        </header>
+        <div class="isasi-stack">
+          ${editorialFigure('pe-emplazamiento', 'Situación · Plano 01', 'Implantación del edificio en la calle Andrés Isasi, junto al parque')}
+          ${editorialFigure('pe-planta-baja', 'Planta baja · Plano 05', 'Planta baja del Proyecto Básico con los accesos de los portales')}
+          ${editorialFigure('pe-planta-tipo', 'Plantas primera, segunda y tercera · Plano 06', 'Distribución de las plantas de vivienda y los patios interiores')}
+        </div>
       </section>
-      <section class="story-split story-split--image-left reveal">
-        ${figure('castellanaBathA', 'CASTELLANA A · BAÑO')}
-        ${textBlock('04.02', 'Materia, mobiliario<br>y encuentros', 'El desarrollo alcanza plantas de acabados, detalles constructivos y mobiliario a medida para dar continuidad a la propuesta espacial.')}
+      <section class="isasi-architecture" aria-labelledby="isasi-patios">
+        <header class="isasi-editorial-heading">
+          <h2 id="isasi-patios">Dentro de la fábrica aparecen los patios</h2>
+          <p>En sección, los patios se leen como vacíos que atraviesan las plantas de vivienda. Junto a ellos, las escaleras de los portales enlazan la planta baja con los niveles superiores. La planta del portal 2 permite seguir ese recorrido desde el rellano hasta la puerta de cada vivienda.</p>
+        </header>
+        ${editorialFigure('pe-seccion-patios', 'Sección longitudinal por los patios · Plano 36', 'Sección de Proyecto Básico a lo largo de los patios interiores')}
+        <div class="isasi-pair">
+          ${editorialFigure('pe-viviendas', 'Viviendas del portal 2 · Plano 14', 'Recorte ampliado de las viviendas del portal 2 y su relación con un patio')}
+          ${editorialFigure('pe-seccion-escalera', 'Sección por la escalera 4 · Plano 43', 'Corte transversal del Proyecto Básico con el núcleo de escalera y los sótanos')}
+        </div>
       </section>
-      <section class="story-split story-split--copy-left reveal">
-        ${textBlock('04.03', 'Castellana B', 'La segunda vivienda adopta un lenguaje más contenido y ortogonal. Madera, boiseries y carpinterías acompañan la escala longitudinal de la casa.')}
-        ${figure('castellanaLivingB', 'CASTELLANA B · SALÓN')}
+      <section class="isasi-architecture" aria-labelledby="isasi-atico">
+        <header class="isasi-editorial-heading">
+          <h2 id="isasi-atico">Por encima de la cornisa</h2>
+          <p>El primer ático deja ver cómo cambia el perímetro al ganar altura. El retranqueo separa la ampliación del plano de la fachada industrial, que sigue marcando la escala del edificio desde el parque.</p>
+        </header>
+        ${editorialFigure('pe-atico-01', 'Primera planta de ático · Plano 08', 'Planta del primer nivel de ático del Proyecto Básico')}
+        <p class="isasi-source">Dibujos extraídos del Proyecto Básico de calle Andrés Isasi, febrero de 2026.</p>
       </section>
-      <section class="story-duo story-duo--plans reveal">
-        ${figure('castellanaPreviousB', 'CASTELLANA B · ESTADO PREVIO', 'story-figure--drawing')}
-        ${figure('castellanaReformedB', 'CASTELLANA B · ESTADO REFORMADO', 'story-figure--drawing')}
-      </section>`;
+      <section class="isasi-spread isasi-spread--model" aria-labelledby="isasi-modelo">
+        <header class="isasi-sticky">
+          <h2 id="isasi-modelo">Utilización de Revit</h2>
+          <p>El proyecto se desarrolló en Revit durante las fases de Proyecto Básico y Proyecto de Ejecución. El trabajo en BIM abarcó el modelado del edificio, el desarrollo de plantas y tipologías de vivienda y la documentación de secciones, fachadas y detalles constructivos.</p>
+          <p>Las axonometrías muestran cómo se organiza el edificio por niveles. La tabla agrupa los forjados por planta y la última vista localiza un cerramiento de ladrillo en el modelo.</p>
+        </header>
+        <div class="isasi-stack">
+          ${editorialFigure('axonometria', 'Axonometría general · Revit', 'Vista tridimensional del conjunto residencial de Isasi')}
+          <div class="isasi-pair">
+            ${editorialFigure('axonometria-posterior', 'Axonometría posterior · Revit', 'Vista posterior del modelo que muestra la volumetría del conjunto')}
+            ${editorialFigure('axonometria-seccionada', 'Axonometría seccionada · Revit', 'Corte tridimensional que deja visibles los niveles y espacios interiores')}
+          </div>
+          ${editorialFigure('planta-tridimensional', 'Planta primera tridimensional · Revit', 'Vista 3D de la distribución de la primera planta')}
+          ${editorialFigure('axonometria-explosionada', 'Despiece por niveles · Revit', 'Axonometría explosionada de los niveles del modelo')}
+          ${editorialFigure('tabla-forjados', 'Tabla de forjados por nivel · Revit', 'Captura de Revit con una tabla de planificación de forjados agrupados por nivel')}
+          ${editorialFigure('cerramiento-ladrillo', 'Cerramiento de ladrillo seleccionado · Revit', 'Vista de Revit con un cerramiento de ladrillo seleccionado en la fachada', 'isasi-revit-viewport')}
+        </div>
+      </section>
+      ${editorialEnding(project, next)}`;
   }
 
-  function projectStory(project) {
-    if (project.slug === 'bilbao') return bilbaoStory();
-    if (project.slug === 'marbella') return marbellaStory();
-    if (project.slug === 'cedaceros-9') return cedacerosStory();
-    return castellanaStory();
+  function editorialEnding(project, next) {
+    return `
+      <section class="isasi-role" aria-labelledby="isasi-participacion">
+        <h2 id="isasi-participacion">Mi participación</h2>
+        <p>${project.action}</p>
+      </section>
+      <nav class="isasi-end" aria-label="Continuar explorando">
+        <button class="isasi-jump" type="button" data-isasi-jump="isasi-title">Volver arriba</button>
+        <a href="#/">Índice de proyectos</a>
+        <a href="#/projects/${next.slug}">Siguiente proyecto · ${next.title}</a>
+      </nav>
+      <dialog class="isasi-lightbox" aria-labelledby="isasi-lightbox-caption">
+        <form method="dialog"><button class="isasi-jump" type="submit" autofocus>Cerrar ampliación</button></form>
+        <div class="isasi-lightbox__media"><img alt=""></div>
+        <p id="isasi-lightbox-caption"></p>
+      </dialog>`;
+  }
+
+  function editorialChapter(chapter, index) {
+    const headingId = `project-chapter-${index + 1}`;
+    const groups = chapter.groups.map((group) => {
+      const images = group.map(([source, caption, className]) => editorialFigure(source, caption, caption, className)).join('');
+      return group.length > 1 ? `<div class="isasi-pair">${images}</div>` : images;
+    }).join('');
+    const copy = `<h2 id="${headingId}">${chapter.title}</h2><p>${chapter.text}</p>`;
+    if (chapter.layout) {
+      return `<section class="isasi-spread isasi-spread--${chapter.layout}" aria-labelledby="${headingId}">
+        <header class="isasi-sticky">${copy}</header>
+        <div class="isasi-stack">${groups}</div>
+      </section>`;
+    }
+    return `<section class="isasi-architecture" aria-labelledby="${headingId}">
+      <header class="isasi-editorial-heading">${copy}</header>
+      ${groups}
+    </section>`;
   }
 
   function projectView(project) {
     const current = content.projects.findIndex((item) => item.slug === project.slug);
     const next = content.projects[(current + 1) % content.projects.length];
-    return `
-      <a href="#/" class="back-link"><span aria-hidden="true">←</span> ÍNDICE</a>
-      <header class="project-intro">
-        <div class="project-intro__title">
-          <p class="ui-label">PROYECTO</p>
-          <h1>${projectTitle(project)}</h1>
-          <p class="project-intro__location">${project.location}</p>
-        </div>
-        <div class="project-intro__summary">
-          <p class="project-intro__lead">${project.description.split('. ')[0]}.</p>
-          <dl>${project.facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        </div>
-      </header>
-      ${figure(project.cover, project.coverLabel, 'project-hero')}
-      <div class="project-story">${projectStory(project)}</div>
-      <section class="project-role reveal">
-        <span class="story-number" aria-hidden="true"></span>
-        <h2>Participación<br>profesional</h2>
-        <p>${project.action}</p>
-      </section>
-      <nav class="next-project" aria-label="Siguiente proyecto">
-        <p>SIGUIENTE PROYECTO</p>
-        <a href="#/projects/${next.slug}"><span aria-hidden="true"></span>${next.title}<i aria-hidden="true">↗</i></a>
-      </nav>`;
+    if (project.slug === 'bilbao') return isasiView(project, next);
+    const story = editorial.projects[project.slug];
+    return `${editorialOpening(project)}
+      ${editorialFacts(project, story.headline)}
+      ${story.chapters.map(editorialChapter).join('')}
+      ${editorialEnding(project, next)}`;
   }
 
   function contactView() {
@@ -273,7 +290,7 @@
     } else if (path.startsWith('/projects/')) {
       project = content.projects.find((item) => item.slug === path.split('/')[2]);
       html = project ? projectView(project) : notFoundView();
-      pageClass = project ? 'project-page' : 'text-page';
+      pageClass = project ? 'project-page isasi-page' : 'text-page';
     } else if (path === '/contact') {
       html = contactView();
       pageClass = 'text-page contact-page';
@@ -286,6 +303,7 @@
     }
     app.className = pageClass;
     app.innerHTML = html;
+    if (project) wireIsasi(app);
     updateNavigation(path);
     wireReveals();
     document.title = path === '/' ? 'Jaime Polaina — Arquitectura' : `${project?.title ?? path.slice(1).toUpperCase()} — Jaime Polaina`;
