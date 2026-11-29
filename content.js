@@ -14,7 +14,7 @@ window.PORTFOLIO_CONTENT = {
     instagram: '@jaimepolaina.arq',
   },
   images: {
-    contact: './contact-jaime.png',
+    contact: './assets/retrato-jaime-polaina.webp',
     bilbaoCover: './assets/bilbao-01-portada.webp',
     bilbaoDiagram: './bilbao-02-diagrama.png',
     bilbaoPark: './assets/bilbao-02-parque.webp',

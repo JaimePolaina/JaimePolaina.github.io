@@ -221,7 +221,7 @@
     return `
       <header class="contact-heading"><p class="ui-label">CONTACTO</p><h1 id="contact-title">Hablemos.</h1></header>
       <section class="contact-layout">
-        <figure class="contact-portrait"><img src="${content.images.contact}" alt="Retrato de Jaime Polaina"></figure>
+        <figure class="contact-portrait"><img src="${content.images.contact}" alt="Retrato de Jaime Polaina" width="1448" height="1086"></figure>
         <div class="contact-panel">
           <p class="contact-intro">Si crees que mi perfil puede encajar en tu equipo, estaré encantado de hablar.</p>
           <div class="contact-details">

@@ -153,8 +153,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outlin
 .page-note { margin: 0; text-align: right; font-size: .68rem; line-height: 1.65; letter-spacing: .12em; color: var(--muted); }
 .contact-heading { margin: 30px 0 42px; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr); gap: clamp(38px, 5vw, 80px); align-items: stretch; }
-.contact-portrait { aspect-ratio: 1.52 / 1; margin: 0; overflow: hidden; background: #eee; }
-.contact-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.contact-portrait { align-self: start; margin: 0; }
+.contact-portrait img { width: 100%; height: auto; }
 .contact-panel { display: flex; flex-direction: column; padding-top: 36px; border-top: 1px solid var(--ink); }
 .contact-intro { margin: 0; color: var(--muted); font: 400 clamp(1.25rem, 1.7vw, 1.7rem)/1.4 var(--serif); }
 .contact-details { margin-top: auto; border-bottom: 1px solid var(--rule); }
@@ -269,7 +269,6 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outlin
   .page-heading { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .page-note { text-align: left; }
   .contact-heading h1 { font-size: 4.7rem; }
-  .contact-portrait { aspect-ratio: 1 / 1; }
   .contact-item a { font-size: 1.35rem; }
   .cv-section-heading, .cv-entry { grid-template-columns: 2rem 1fr; gap: 1rem; }
   .cv-entry-header { grid-template-columns: 1fr; gap: 1rem; }
