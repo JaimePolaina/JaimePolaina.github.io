@@ -245,11 +245,19 @@
     const education = content.cv.education.map((entry) => `
       <article class="cv-education-entry"><div><${entryHeading}>${entry.title}</${entryHeading}><p class="cv-education-meta">${entry.institution} · ${entry.period}</p></div>${entry.description ? `<p>${entry.description}</p>` : ''}</article>`).join('');
     const software = content.cv.software.map((entry) => `<div class="cv-software-group"><${entryHeading}>${entry.level}</${entryHeading}><p>${entry.tools}</p></div>`).join('');
+    const languages = content.cv.languages.map((entry) => `<div class="cv-software-group"><${entryHeading}>${entry.name}</${entryHeading}><p>${entry.description}</p></div>`).join('');
+    const section = (heading, body, className = '') => `
+      <section class="cv-section">
+        <header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>${heading}</${sectionHeading}></header>
+        <div class="${className}">${body}</div>
+      </section>`;
     return `
       <header class="page-heading page-heading--text"><div><p class="ui-label">CURRICULUM VITAE</p><${titleHeading} id="cv-title">Formación<br>y experiencia</${titleHeading}></div><p class="page-note">JAIME POLAINA<br>ARQUITECTO</p></header>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Formación académica</${sectionHeading}></header><div>${education}</div></section>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Software</${sectionHeading}></header><div class="cv-software-grid">${software}</div></section>
-      <section class="cv-section"><header class="cv-section-heading"><span aria-hidden="true"></span><${sectionHeading}>Experiencia profesional</${sectionHeading}></header><div>${experience}</div></section>`;
+      ${section('Perfil profesional', `<p>${content.cv.summary}</p>`, 'cv-profile')}
+      ${section('Experiencia profesional', experience)}
+      ${section('Formación académica', education)}
+      ${section('Competencias técnicas', software, 'cv-software-grid cv-software-grid--skills')}
+      ${section('Idiomas', languages, 'cv-software-grid')}`;
   }
 
   function notFoundView() {

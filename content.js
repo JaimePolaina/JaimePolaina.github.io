@@ -171,69 +171,76 @@ window.PORTFOLIO_CONTENT = {
     },
   ],
   cv: {
-    experience: [
+    "summary": "Trabajo en diseño arquitectónico y desarrollo técnico de proyectos residenciales, de rehabilitación e interiorismo. Mi experiencia abarca desde las primeras decisiones de distribución hasta la documentación de ejecución y el seguimiento de obra. Trabajo con Revit para desarrollar modelos BIM y preparar planos, de modo que las decisiones de proyecto se puedan comprobar y trasladar a obra.",
+    "experience": [
       {
-        company: 'ESTUDIO INTERIORLAB',
-        role: 'Arquitecto',
-        period: 'Mayo 2026 – Actualidad',
-        location: 'Sevilla',
-        paragraphs: [
-          'Participación en el desarrollo arquitectónico y de interiorismo de proyectos residenciales, desde la definición del diseño hasta su resolución técnica y constructiva.',
-          'Desarrollo de <strong>Proyectos de Ejecución</strong>, elaborando plantas, alzados, secciones, detalles constructivos y documentación técnica mediante <strong>Revit, AutoCAD y SketchUp</strong>.',
-          'Diseño y desarrollo de soluciones de interiorismo y <strong>mobiliario a medida</strong>, abordando encuentros constructivos, selección y definición de materiales y resolución técnica de elementos para su correcta ejecución.',
-          'Coordinación directa con <strong>industriales, proveedores y talleres</strong> para el desarrollo, viabilidad y definición técnica de soluciones de proyecto.',
-          'Participación en reuniones de proyecto y resolución de incidencias y cuestiones técnicas surgidas durante las fases de desarrollo y ejecución.',
-        ],
+        "company": "ESTUDIO INTERIORLAB",
+        "role": "Arquitecto",
+        "period": "Mayo 2026 – Actualidad",
+        "location": "Sevilla",
+        "paragraphs": [
+          "Desarrollo proyectos de arquitectura e interiorismo desde el anteproyecto. Elaboro planos de Proyecto Básico y de Ejecución, con plantas, alzados, secciones y detalles, y preparo mediciones para cuantificar las partidas de obra.",
+          "Defino materiales, acabados y elementos de mobiliario a medida. Desarrollo sus encuentros y contrasto las soluciones con industriales, proveedores y talleres para ajustar los detalles a las posibilidades de fabricación y montaje.",
+          "En obra compruebo las condiciones existentes y hago seguimiento de la ejecución. Cuando aparece una incidencia, reviso el detalle con los oficios implicados y adapto la solución a las condiciones reales del edificio."
+        ]
       },
       {
-        company: 'BSA CONSULT',
-        role: 'Arquitecto Junior',
-        period: 'Noviembre 2025 – Mayo 2026',
-        location: 'Fuengirola',
-        paragraphs: [
-          'Participación en el desarrollo arquitectónico y técnico de <strong>proyectos residenciales de gran escala</strong>, trabajando dentro de un entorno colaborativo <strong>BIM/Revit</strong>.',
-          'Desarrollo de proyectos complejos de <strong>rehabilitación, ampliación y transformación de edificaciones existentes</strong>, resolviendo la integración entre la preexistencia y las nuevas intervenciones arquitectónicas.',
-          'Desarrollo y gestión de <strong>modelos BIM arquitectónicos en Revit</strong>, así como elaboración de documentación correspondiente a las distintas fases de proyecto.',
-          'Participación en el desarrollo de <strong>plantas, tipologías residenciales, secciones, fachadas y detalles constructivos</strong>, atendiendo a criterios de diseño, normativa y viabilidad técnica.',
-          'Aplicación y comprobación de normativa urbanística y arquitectónica durante el desarrollo de los proyectos.',
-        ],
+        "company": "BSA CONSULT",
+        "role": "Arquitecto junior",
+        "period": "Noviembre 2025 – Mayo 2026",
+        "location": "Fuengirola",
+        "paragraphs": [
+          "Colaboré en el desarrollo arquitectónico de promociones de vivienda colectiva de gran escala, tanto de obra nueva como de rehabilitación. Trabajé en la distribución de las plantas y en la definición de tipologías de vivienda, fachadas y soluciones constructivas.",
+          "Participé en la revisión de normativa urbanística y arquitectónica y en la resolución de encuentros constructivos. Incorporé los ajustes de distribución y detalle a los modelos BIM y a la documentación de Proyecto Básico y Proyecto de Ejecución en Revit."
+        ]
       },
       {
-        company: 'VEGA 15 ARQUITECTURA Y URBANISMO',
-        role: 'Arquitecto Junior en prácticas',
-        period: 'Enero 2025 – Noviembre 2025',
-        location: 'Sevilla',
-        paragraphs: [
-          'Participación en el desarrollo de propuestas arquitectónicas para <strong>proyectos residenciales y terciarios</strong>, colaborando en las distintas fases de diseño y definición técnica.',
-          'Desarrollo de proyectos en fases de <strong>Anteproyecto, Proyecto Básico y Proyecto de Ejecución</strong>.',
-          'Elaboración de plantas, alzados, secciones, detalles y documentación gráfica y técnica de proyecto.',
-          'Apoyo en la resolución constructiva y técnica de los proyectos durante su desarrollo.',
-          'Participación en el <strong>seguimiento de obra</strong>, colaborando en la resolución de incidencias y cuestiones técnicas surgidas durante la fase de ejecución.',
-        ],
-      },
+        "company": "VEGA 15 ARQUITECTURA Y URBANISMO",
+        "role": "Arquitecto junior en prácticas",
+        "period": "Enero 2025 – Noviembre 2025",
+        "location": "Sevilla",
+        "paragraphs": [
+          "Apoyé el desarrollo gráfico y técnico de propuestas residenciales y terciarias. Preparé planos, mediciones y presentaciones para exponer las propuestas y documentar las fases de Proyecto Básico y de Ejecución.",
+          "Colaboré en la elaboración de plantas, alzados, secciones y detalles constructivos. También participé en visitas de obra para comprobar las condiciones existentes y apoyar la resolución de incidencias."
+        ]
+      }
     ],
-    education: [
+    "education": [
       {
-        title: 'Máster International BIM Management according to ISO 19650: Building Information Modelling',
-        institution: 'Universidad Pablo de Olavide',
-        period: 'Octubre 2025 – Actualidad',
-        description: 'Formación especializada en metodología <strong>BIM</strong>, gestión de la información y coordinación de proyectos conforme a los principios y estándares de la <strong>ISO 19650</strong>.',
+        "title": "Máster BIM Manager",
+        "institution": "Universidad Pablo de Olavide",
+        "period": "2025 – Actualidad (en curso)",
+        "description": "Formación en metodología BIM, coordinación de modelos, gestión de la información y organización de flujos de trabajo colaborativos."
       },
       {
-        title: 'Grado en Fundamentos de Arquitectura',
-        institution: 'Universidad de Sevilla',
-        period: '2019 – 2025',
-      },
+        "title": "Grado en Fundamentos de Arquitectura",
+        "institution": "Universidad de Sevilla",
+        "period": "2019 – 2025"
+      }
     ],
-    software: [
+    "software": [
       {
-        level: 'Nivel profesional',
-        tools: 'Revit · AutoCAD · SketchUp · V-Ray · CYPE Estructuras · CYPE MEP · Adobe InDesign',
+        "level": "BIM, modelado 3D y dibujo",
+        "tools": "Autodesk Revit · AutoCAD · SketchUp"
       },
       {
-        level: 'Nivel intermedio',
-        tools: 'Archicad · Adobe Photoshop',
+        "level": "Mediciones y cálculo",
+        "tools": "Presto · CYPE"
       },
+      {
+        "level": "Representación gráfica",
+        "tools": "Adobe InDesign · Adobe Illustrator"
+      }
     ],
+    "languages": [
+      {
+        "name": "Español",
+        "description": "Nativo"
+      },
+      {
+        "name": "Inglés",
+        "description": "B2 (autoevaluado). Experiencia en reuniones y presentaciones."
+      }
+    ]
   },
 };
