@@ -378,6 +378,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outlin
 .isasi-stack, .isasi-visuals { display: grid; }
 .isasi-visuals { gap: clamp(36px, 6vw, 85px); }
 .isasi-architecture { display: grid; gap: clamp(30px, 5vw, 74px); }
+.isasi-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
 .isasi-editorial-heading {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);

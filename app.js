@@ -115,6 +115,16 @@
           ${editorialFigure('bilbaoDiagram', 'Diagramas de la transformación', 'Secuencia de conservación y vaciado, con planta y sección esquemáticas de la ampliación', 'isasi-diagram')}
         </div>
       </section>
+      <section class="isasi-architecture" aria-labelledby="isasi-secuencia">
+        <header class="isasi-editorial-heading">
+          <h2 id="isasi-secuencia">Secuencia constructiva</h2>
+          <p>El vídeo parte del estado existente y recorre la transformación de la fábrica, desde la conservación de la fachada hasta la incorporación de las viviendas y la ampliación.</p>
+        </header>
+        <video class="isasi-film" controls playsinline preload="none" poster="./assets/isasi/secuencia-portada.webp" aria-label="Secuencia constructiva de Calle Isasi, sin sonido">
+          <source src="./assets/isasi/secuencia-constructiva.mp4" type="video/mp4">
+          <a href="./assets/isasi/secuencia-constructiva.mp4">Abrir el vídeo de la secuencia constructiva</a>
+        </video>
+      </section>
       <div class="isasi-visuals">
         ${editorialFigure('bilbaoPark', 'Vista desde el parque · Render de proyecto', 'Render de la antigua fábrica desde el parque, con las nuevas plantas retranqueadas', 'isasi-panorama')}
       </div>
